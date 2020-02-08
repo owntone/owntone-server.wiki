@@ -1,3 +1,5 @@
-Welcome to the forked-daapd wiki!
+This wiki is where various ways of using forked-daapd are shared. If you have a far-out setup please share it here!
 
-So far this is just a placeholder, the intention of this page is to let people share various ways of using of forked-daapd.
+Content:
+1. [Multiroom audio controlled via Siri](Multiroom-audio-controlled-via-Siri)
+2. [Automating with Home Assisent (youtube video)](https://www.youtube.com/watch?v=lKcSotDC5hI)
