@@ -3,3 +3,4 @@ This wiki is where various ways of using forked-daapd are shared. If you have a 
 Content:
 1. [Multiroom audio controlled via Siri](Multiroom-audio-controlled-via-Siri)
 2. [Automating with Home Assisent (youtube video)](https://www.youtube.com/watch?v=lKcSotDC5hI)
+3. [Making an Analog In to Airplay Transmitter](Making-an-AirPlay-Transmitter-with-a-Raspberry-Pi)
