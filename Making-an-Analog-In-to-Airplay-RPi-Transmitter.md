@@ -120,8 +120,10 @@ WorkingDirectory=/home/pi
 [Install]
 WantedBy=multi-user.target
 ```
-`sudo systemctl enable forked-daapd`
-`sudo systemctl enable cpiped`
+
+Then run:
+1. `sudo systemctl enable forked-daapd`
+1. `sudo systemctl enable cpiped`
 
 ## Enjoy!
 So the music should stream through now.  The `cpiped` tool will automatically open and close the stream if audio is present. You can dive in and edit the `/etc/forked-daapd.conf` file if you want to set up default speakers and run `alsamixer` to set the input gain. 
