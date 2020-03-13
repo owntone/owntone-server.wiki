@@ -1,5 +1,3 @@
-# Making an AirPlay Transmitter wIth a Raspberry Pi
-
 Say you have a record player in one room and some AirPlay speakers scattered about?  Ever want to play from the analog out to the AirPlay speakers? Here's a guide on doing that with a Raspberry Pi. This is mostly a writeup of [Issue #632](https://github.com/ejurgensen/forked-daapd/issues/632); and will walk through from ground up with a blank RPi. 
 
 ## Get RPi Image 
