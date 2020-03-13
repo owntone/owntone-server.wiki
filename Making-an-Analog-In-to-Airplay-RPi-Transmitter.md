@@ -47,7 +47,7 @@ At this point, it should all be running. Restart the daapd server:
 ```
 sudo service forked-daapd restart
 ```
-Upload an MP3 to "/home/pi/music":
+Upload an MP3 to `/home/pi/music`:
 `wget https://file-examples.com/wp-content/uploads/2017/11/file_example_MP3_5MG.mp3`
 Login to your webbrowser for forked-daapd (typically [http://forked-daapd.local:3689/](http://forked-daapd.local:3689/)), and set it up, play the MP3 to the remote speakers.
 _It is very important that everything is working at this point_...nothing will work from here out if not.
