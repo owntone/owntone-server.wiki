@@ -1,12 +1,12 @@
 Say you have a record player in one room and some AirPlay speakers scattered about?  Ever want to play from the analog out to the AirPlay speakers? Here's a guide on doing that with a Raspberry Pi. This is mostly a writeup of [Issue #632](https://github.com/ejurgensen/forked-daapd/issues/632); and will walk through from ground up with a blank RPi. 
 
 ## Get RPi Image 
-Go fetch the lastest[Raspbian](https://www.raspberrypi.org/downloads/raspbian/); currently that's Buster.  Go with the lite version (you won't need a gui desktop or any other fancy software if it's a headless server).  Burn the image to your SD card.
+Go fetch the lastest [Raspbian](https://www.raspberrypi.org/downloads/raspbian/); currently that's Buster.  Go with the lite version (you won't need a gui desktop or any other fancy software if it's a headless server).  Burn the image to your SD card.
 
 Set up for headless 
-In the SD card's "/boot" mount
+In the SD card's `/boot` mount.
 1. Make a blank file called `ssh`.
-1. Make a file called > wpa_supplicant.conf and fill in your network information in this template.
+1. Make a file called `wpa_supplicant.conf` and fill in your network information in this template.
 
 ```
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
