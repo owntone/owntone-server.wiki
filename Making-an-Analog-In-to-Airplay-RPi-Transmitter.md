@@ -60,6 +60,8 @@ _It is very important that everything is working at this point_...nothing will w
 6. You should see a "music file" called `AUX`. Play it, it should be the pass through from your audio device (receiver, record player, cd player, whatever).
 7. All good? Great, stop the `arecord` program.
 
+PS: If you're using a HiFiBerry, there's an impoartant note at the bottom of this page.
+
 ## CPIPED
 So the `arecord` is cool...`cpiped` wraps it nicely with some extra pizzaz like signaling the AUX queue start and stop.
 ### Make it
