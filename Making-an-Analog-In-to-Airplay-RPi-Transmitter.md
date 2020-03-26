@@ -30,7 +30,10 @@ Power up the pi! It should jump on your Wifi at first boot.  You still have a fe
 Log back in run: 
 1. `sudo apt-get update`
 1. `sudo apt-get upgrade`
-1. `sudo apt-get install tmux mosh emacs htop glances git libasound2-dev`
+1. `sudo apt-get install git libasound2-dev`
+1. `sudo apt-get install tmux mosh emacs htop glances`
+
+That last install step is optional but things I can't live without. 
 
 ## Install forked-daapd
 First, just follow [these instructions](https://www.raspberrypi.org/forums/viewtopic.php?t=49928).
