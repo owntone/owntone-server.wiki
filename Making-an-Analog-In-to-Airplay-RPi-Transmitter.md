@@ -66,7 +66,7 @@ _It is very important that everything is working at this point_...nothing will w
 PS: If you're using a _HiFiBerry DAC+ADC_, there's an [important note](https://github.com/ejurgensen/forked-daapd/wiki/Making-an-Analog-In-to-Airplay-RPi-Transmitter#notes-for-hifiberry-dacadc-pro) on this page.
 
 ## CPIPED
-So the `arecord` is cool...`cpiped` wraps it nicely with some extra pizzaz like signaling the AUX queue start and stop.
+So the `arecord` is cool...`cpiped` wraps it nicely [with some extra pizzaz](https://github.com/b-fitzpatrick/cpiped) like signaling the AUX queue start and stop.
 ### Make it
 1. `cd ~/`
 1. `mkdir bin/`
