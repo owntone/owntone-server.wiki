@@ -84,5 +84,5 @@ The cache service will create the fs in RAM and the db will be available - any c
 
 Stopping `forked-daapd-cache` will also bring down `forked-daapd` and throwing away any changes made to the db.
 
-* Sync'ing DB to persistent storage
+## Sync'ing DB to persistent storage:
 Set up a regular/weekly `cron` job to backup DB and upon success, stop `forked-daapd-cache`, copy the backup db to normal DB location, restart `forked-daapd`
