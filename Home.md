@@ -5,4 +5,4 @@ Content:
 2. [Automating with Home Assisent (youtube video)](https://www.youtube.com/watch?v=lKcSotDC5hI)
 3. [Making an Analog In to Airplay RPi Transmitter](Making-an-Analog-In-to-Airplay-RPi-Transmitter)
 4. [Running db in RAM with systemd service](Running-db-in-RAM-with-systemd-service)
-5. [iOS Shortcut to start any Spotify playlist quickly](iOS-Shortcut-to-start-any-Spotify-playlist-quickly)
+5. [iOS Shortcut to start any Spotify music quickly](iOS-Shortcut-to-start-any-Spotify-music-quickly)
