@@ -6,3 +6,4 @@ Content:
 3. [Making an Analog In to Airplay RPi Transmitter](Making-an-Analog-In-to-Airplay-RPi-Transmitter)
 4. [Running db in RAM with systemd service](Running-db-in-RAM-with-systemd-service)
 5. [iOS Shortcut to start any Spotify music quickly](iOS-Shortcut-to-start-any-Spotify-music-quickly)
+6. [iOS Shortcut to enable any speakers by voice](iOS-Shortcut-to-enable-any-speakers-by-voice)
