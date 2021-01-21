@@ -7,4 +7,4 @@ Content:
 4. [Running db in RAM with systemd service](Running-db-in-RAM-with-systemd-service)
 5. [iOS Shortcut to start any Spotify music quickly](iOS-Shortcut-to-start-any-Spotify-music-quickly)
 6. [iOS Shortcut to enable any speakers by voice](iOS-Shortcut-to-enable-any-speakers-by-voice)
-7. [Airplay Android Receiver App](Airplay-Android-Receiver-App)
+7. [Airplay Android Receiver Apps](Airplay-Android-Receiver-Apps)
