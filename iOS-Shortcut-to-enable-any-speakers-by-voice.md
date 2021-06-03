@@ -10,3 +10,5 @@ https://www.icloud.com/shortcuts/bbad8fbecd5f434c8a28bcb02dc49607
 
 ### More info:
 The shortcut works by splitting up the words you say into a list of individual words. Then it gets the list of your speaker names. Then it turns off all the speakers. Then it checks to see if a word you say exists in the name of a speaker, and if so, that speaker is turned on.
+
+### Update 6/4/21 - If you're using OwnTone instead of Forked-Daapd,the URL in this shortcut needs to be updated to use owntone.local
