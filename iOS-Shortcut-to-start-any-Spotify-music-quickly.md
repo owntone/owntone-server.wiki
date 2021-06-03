@@ -30,3 +30,8 @@ The new shortcut now supports albums, tracks, and playlists (possibly any type o
 
 The new shortcut fixes a switch Spotify made to sharing URLs that now include user/username in the sharing links. The shortcut now parses the link and captures everything after "playlist/" and before "?" and passes the playlist ID into the JSON request.
 example of share link: https://open.spotify.com/user/hulu/playlist/3i5FrlGKOjJzA2UdMLN5LP?si=7iH8yAauSLuiNgOTxUc2hw
+
+### Update 6/4/21 
+
+If you're using OwnTone instead of Forked-Daapd,the URL in this shortcut needs to be updated to use owntone.local
+I've also found that getting share links from the Spotify Mac app has a different URL structure than the iOS app. This shortcut will only work when getting share links from iOS (for now)
