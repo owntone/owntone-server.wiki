@@ -20,9 +20,9 @@ Again you will get a unique 10-digit node address and enter your 16-digit networ
 Check the Auth checkbox on your (admin console)[https://my.zerotier.com] when your 10-digit node address presents itself.
 You may need to enable Broadcast for itunes/Music to pick up the library.
 
-5. Configure Owntone trusted networks in owntone.config 
+5. Configure Owntone trusted networks in owntone.conf 
 
-In your `owntone.config` file edit the `trusted_networks` field to include the virtual network.
+In your `owntone.conf` file edit the `trusted_networks` field to include the virtual network.
 My config is as follows `trusted_networks = { "localhost", "192.168", "fd", "10.147" }` since I chose the 10.147.* network in Zerotier
 Make sure that the `bind_address` config line is either set to all (`bind_address = "::"`) or includes the zerotier network address the Owntone server was assigned by Zerotier.
 
