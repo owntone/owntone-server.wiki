@@ -8,3 +8,4 @@ Content:
 5. [iOS Shortcut to start any Spotify music quickly](iOS-Shortcut-to-start-any-Spotify-music-quickly)
 6. [iOS Shortcut to enable any speakers by voice](iOS-Shortcut-to-enable-any-speakers-by-voice)
 7. [Airplay Android Receiver Apps](Airplay-Android-Receiver-Apps)
+8. [Accessing Owntone remotely through iTunes/Music with Zerotier](Accessing-Owntone-remotely-through-iTunes-Music-with-Zerotier)
