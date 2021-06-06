@@ -39,6 +39,6 @@ If all your devices are successfully connected to Zerotier and your config chang
 ## Further possibilites
 * If a friend wants to join your network they can do so in the exact same way. An easy way to share your library with friends and family!
 
-* While this guide has explained how to access owntone from a remote client, theoretically you could even host owntone on the cloud or in another location, and stream to local airplay devices if you manage to add them to zerotier. This could be done with a rapsberry pi running [Shairport-sync](https://github.com/mikebrady/shairport-sync) and zerotier. Another option might be to set up a _Zerotier bridge_. I haven't done either of these things but since zerotier supports broadcasts I don't see why it wouldn't be possible.
+* While this guide has explained how to access owntone from a remote client, theoretically you could even host owntone on the cloud or in another location, and stream to local airplay devices if you manage to add them to zerotier. This could be done with a rapsberry pi running [Shairport-sync](https://github.com/mikebrady/shairport-sync) and zerotier. Another option might be to set up a [_Zerotier bridge_](https://zerotier.atlassian.net/wiki/spaces/SD/pages/193134593/Bridge+your+ZeroTier+and+local+network+with+a+RaspberryPi). I haven't done either of these things but since zerotier supports broadcasts I don't see why it wouldn't be possible.
 
 If anyone has any other interesting configurations, please do not hestitate to add them to this guide.
