@@ -17,7 +17,7 @@ Again you will get a unique 10-digit node address and enter your 16-digit networ
 
 4. Add your device to the network
 
-Check the Auth checkbox on your (admin console)[https://my.zerotier.com] when your 10-digit node address presents itself.
+Check the Auth checkbox on your [admin console](https://my.zerotier.com) when your 10-digit node address presents itself.
 You may need to enable Broadcast for itunes/Music to pick up the library.
 
 5. Configure Owntone trusted networks in owntone.conf 
