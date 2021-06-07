@@ -23,7 +23,8 @@ You may need to enable Broadcast for itunes/Music to pick up the library.
 5. Configure Owntone trusted networks in owntone.conf 
 
 In your `owntone.conf` file edit the `trusted_networks` field to include the virtual network.
-My config is as follows `trusted_networks = { "localhost", "192.168", "fd", "10.147" }` since I chose the 10.147.* network in Zerotier
+My config is as follows `trusted_networks = { "localhost", "192.168", "fd", "10.147" }` since I chose the 10.147.* network in Zerotier.
+
 Make sure that the `bind_address` config line is either set to all (`bind_address = "::"`) or includes the zerotier network address the Owntone server was assigned by Zerotier.
 
 6. Restart Owntone
