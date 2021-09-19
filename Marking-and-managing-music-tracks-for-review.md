@@ -12,15 +12,23 @@ The following assume that the library's music directory is `/export/music`
 #!/bin/bash
 
 TRGT=/export/music/_delete/
-DIRT=$(curl -s "http://localhost:3689/api/search?type=tracks&expression=usermark+>+0" | jq .tracks.items[].path | tr "\n" " ")
+readarray -t DIRT  < <(curl -s "http://localhost:3689/api/search?type=tracks&expression=usermark+>+0" | jq -r .tracks.items[].path )
 
-if [ -z $DIRT ]; then
+N=${#DIRT[@]}
+if [ $N -eq 0 ]; then
     exit 0
 fi
 
-sudo touch $DIRT
-sudo mv $DIRT $TRGT
-find $TRGT -type f -mtime +30 -delete
+for ((i=0; i<${N}; i++)); do
+    FILE=${DIRT[$i]}
+    [ ! -f "$FILE" ] && continue
+    [[ "${FILE}" == ${TRGT}* ]] && continue
+
+    echo "moving $FILE"
+    sudo touch "${FILE}"
+    sudo mv "${FILE}" $TRGT/$(date +%s%N).${FILE##*.}
+done
+find $TRGT -type f -mtime +30 -print -delete
 ```
 * smartpl
 ```
