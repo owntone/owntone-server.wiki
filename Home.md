@@ -11,3 +11,4 @@ Content:
 8. [Accessing Owntone remotely through iTunes/Music with Zerotier](Accessing-Owntone-remotely-through-iTunes-Music-with-Zerotier)
 9. [Installing from GitHub on Solus OS](https://github.com/owntone/owntone-server/wiki/Installing-Owtone-Server-from-Github-in-Solus-OS-4.3)
 10. [Marking and managing music tracks for review](https://github.com/owntone/owntone-server/wiki/Marking-and-managing-music-tracks-for-review)
+11. [Creating a reverse proxy using NGINX](https://github.com/owntone/owntone-server/wiki/Creating-a-reverse-proxy-using-NGINX.)
