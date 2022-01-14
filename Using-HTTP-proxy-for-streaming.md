@@ -1,4 +1,4 @@
-OwnTone can access the remote streams via proxy. This is different to a [reverse proxy](https://github.com/owntone/owntone-server/wiki/Creating-a-reverse-proxy-using-NGINX.).
+OwnTone can access remote streams via proxy. This is different to a [reverse proxy](https://github.com/owntone/owntone-server/wiki/Creating-a-reverse-proxy-using-NGINX.).
 
 # HTTP-proxy
 To configure a proxy the environment variables `https_proxy=http://<IP>:8888/` and `http_proxy=http://<IP>:8888/` are respected. This behavior is inherited from [libcurl](https://curl.se/libcurl/c/CURLOPT_PROXY.html).
