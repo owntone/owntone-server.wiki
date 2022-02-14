@@ -1,4 +1,4 @@
-This wiki is where various ways of using forked-daapd are shared. If you have a far-out setup please share it here!
+This wiki is for sharing various ways of using OwnTone. If you have a far-out setup, let the world know!
 
 Content:
 1. [Multiroom audio controlled via Siri](Multiroom-audio-controlled-via-Siri)
