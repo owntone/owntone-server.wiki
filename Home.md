@@ -1,3 +1,5 @@
+[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner2-direct.svg)](https://standwithukraine.pp.ua)
+
 This wiki is for sharing various ways of using OwnTone. If you have a far-out setup, let the world know!
 
 Content:
