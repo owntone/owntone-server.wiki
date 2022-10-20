@@ -1,4 +1,4 @@
-Sometimes friends share a playlist, album, or track on Spotify, and you don't want to play it on your iPhone like a chump. You want Forked-daapd to play it (like a boss)! Instead of adding the music to your library and updating your library, or trying to search for it via the FD web interface, or even more tediously running a custom terminal command to ping the JSON API, you can use this new Siri Shortcut I built. This also works if you just want to find music on your own in the Spotify app and play it via FD on the fly.
+Sometimes friends share a playlist, album, or track on Spotify, and you don't want to play it on your iPhone like a chump. You want OwnTone to play it (like a boss)! Instead of adding the music to your library and updating your library, or trying to search for it via the FD web interface, or even more tediously running a custom terminal command to ping the JSON API, you can use this new Siri Shortcut I built. This also works if you just want to find music on your own in the Spotify app and play it via FD on the fly.
 
 ## Here is the shortcut:
 https://www.icloud.com/shortcuts/f1b7bee960ec43f8b394f581b80a194e //new play anything shortcut
