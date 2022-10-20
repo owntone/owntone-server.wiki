@@ -1,4 +1,4 @@
-# List of Android apps working with forked-daapd
+# List of Android apps working with OwnTone
 
 | Name             | License                          | Required permissions | Notes                                    |
 |------------------|----------------------------------|----------------------|------------------------------------------|
