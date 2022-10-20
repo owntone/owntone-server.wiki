@@ -1,7 +1,7 @@
-Say you have a record player in one room and some AirPlay speakers scattered about?  Ever want to play from the analog out to the AirPlay speakers? Here's a guide on doing that with a Raspberry Pi. This is mostly a writeup of [Issue #632](https://github.com/ejurgensen/forked-daapd/issues/632); and will walk through from ground up with a blank RPi. 
+Say you have a record player in one room and some AirPlay speakers scattered about?  Ever want to play from the analog out to the AirPlay speakers? Here's a guide on doing that with a Raspberry Pi. This is mostly a writeup of [Issue #632](https://github.com/owntone/owntone-server/issues/632); and will walk through from ground up with a blank RPi. 
 
 ## Get RPi Image 
-Go fetch the lastest [Raspbian](https://www.raspberrypi.org/downloads/raspbian/); currently that's Buster.  Go with the lite version (you won't need a gui desktop or any other fancy software if it's a headless server).  Burn the image to your SD card.
+Go fetch the lastest [Raspbian](https://www.raspberrypi.org/downloads/raspbian/).  Go with the lite version (you won't need a gui desktop or any other fancy software if it's a headless server).  Burn the image to your SD card.
 
 Set up for headless 
 In the SD card's `/boot` mount.
@@ -35,35 +35,35 @@ Log back in run:
 
 That last install step is optional but things I can't live without. 
 
-## Install forked-daapd
+## Install OwnTone
 First, just follow [these instructions](https://www.raspberrypi.org/forums/viewtopic.php?t=49928).
 
-In the `/etc/forked-daapd.conf` file, hunt and peck and set the following.  I'm adding `"10.0"` to the trusted networks as that's my network prefix.  Set whatever password you like and you can change that music dir if you want, just remember it as you'll need it later:
+In the `/etc/owntone.conf` file, hunt and peck and set the following.  I'm adding `"10.0"` to the trusted networks as that's my network prefix.  Set whatever password you like and you can change that music dir if you want, just remember it as you'll need it later:
 ```
 admin_password = ""
 trusted_networks = { "localhost", "192.168", "10.0", "fd" }
 directories = { "/home/pi/music" }
 ```
 
-### Test forked-daapd
-At this point, it should all be running. Restart the daapd server:
+### Test owntone
+At this point, it should all be running. Restart the server:
 ```
-sudo service forked-daapd restart
+sudo service owntone restart
 ```
 Upload an MP3 to `/home/pi/music`:
 `wget https://file-examples.com/wp-content/uploads/2017/11/file_example_MP3_5MG.mp3`
-Login to your webbrowser for forked-daapd (typically [http://forked-daapd.local:3689/](http://forked-daapd.local:3689/)), and set it up, play the MP3 to the remote speakers.
+In your webbrowser, go to OwnTone's web UI (typically [http://owntone.local:3689/](http://owntone.local:3689/)), and set it up, play the MP3 to the remote speakers.
 _It is very important that everything is working at this point_...nothing will work from here out if not.
 
 ## Test Configure the Raw Audio In
 1. Make a fifo file: `mkfifo -m 666 /home/pi/music/AUX`
 2. Run `arecord -L` and pick your soundcard. Mine is `hw:CARD=sndrpihifiberry,DEV=0`
 3. Pipe the soundcard to the fifo file: `arecord -D hw:CARD=sndrpihifiberry,DEV=0 -f cd -d 0 -t raw  > /home/pi/music/AUX`
-5. Login to the server: [http://forked-daapd.local:3689](http://forked-daapd.local:3689)
+5. Login to the server: [http://owntone.local:3689](http://owntone.local:3689)
 6. You should see a "music file" called `AUX`. Play it, it should be the pass through from your audio device (receiver, record player, cd player, whatever).
 7. All good? Great, stop the `arecord` program.
 
-PS: If you're using a _HiFiBerry DAC+ADC_, there's an [important note](https://github.com/ejurgensen/forked-daapd/wiki/Making-an-Analog-In-to-Airplay-RPi-Transmitter#notes-for-hifiberry-dacadc-pro) on this page.
+PS: If you're using a _HiFiBerry DAC+ADC_, there's an [important note](https://github.com/owntone/owntone-server/wiki/Making-an-Analog-In-to-Airplay-RPi-Transmitter#notes-for-hifiberry-dacadc-pro) on this page.
 
 ## CPIPED
 So the `arecord` is cool...`cpiped` wraps it nicely [with some extra pizzaz](https://github.com/b-fitzpatrick/cpiped) like signaling the AUX queue start and stop.
@@ -127,11 +127,11 @@ WantedBy=multi-user.target
 ```
 
 Then run:
-1. `sudo systemctl enable forked-daapd`
+1. `sudo systemctl enable owntone`
 1. `sudo systemctl enable cpiped`
 
 ## Enjoy!
-So the music should stream through now.  The `cpiped` tool will automatically open and close the stream if audio is present. You can dive in and edit the `/etc/forked-daapd.conf` file if you want to set up default speakers and run `alsamixer` to set the input gain. 
+So the music should stream through now.  The `cpiped` tool will automatically open and close the stream if audio is present. You can dive in and edit the `/etc/owntone.conf` file if you want to set up default speakers and run `alsamixer` to set the input gain. 
 
 ## Notes for HiFiBerry DAC+ADC Pro
 You can turn off the board LEDs if you want. I never got the board to work outside of slave mode.
