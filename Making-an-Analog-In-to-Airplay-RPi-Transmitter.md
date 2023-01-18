@@ -76,6 +76,13 @@ So the `arecord` is cool...`cpiped` wraps it nicely [with some extra pizzaz](htt
 1. `cp cpiped ~/bin`
 
 ### Config it
+
+The sound detect script uses a secondary FIFO file called `.audioDetectPipe` as an intermediary for the sound output (see the `cat` line below). We need to create this FIFO file too, or cpiped will not work:
+
+```
+mkfifo -m 666 /home/pi/.audioDetectPipe
+```
+
 Make a file at `~/bin/soundDetect.sh`:
 ```
 #!/bin/bash
