@@ -3,8 +3,8 @@ I hope I can reduce mileage for anyone who tries a similar project;
 
 _First install required dependecies:_
 
-    cd /home/USER/<br>
-    mkdir src<br>
+    cd /home/USER/
+    mkdir src
     cd src
     eopkg install -c  system.devel
     eopkg install gperf gettext-devel libunistring-devel mxml-devel libevent-devel avahi-devel  alsa-lib-devel ffmpeg-devel libplist-devel 
@@ -22,7 +22,7 @@ _install websockets from source since there seems to be no libwebsockets-devel i
     cd ..
     git clone https://libwebsockets.org/repo/libwebsockets
     cd libwebsockets/
-    cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr .<br>
+    cmake -DCMAKE_INSTALL_PREFIX:PATH=/usr .
     make install
 
 _install java and link it to bin to make it executable_
