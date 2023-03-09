@@ -125,13 +125,14 @@ After=sound.target
 Type=forking
 KillMode=none
 User=pi
-ExecStart=/home/pi/bin/cpiped -d "hw:0,0" -s /home/pi/bin/soundDetect.sh -e /home/pi/bin/soundAbsence.sh -D /home/pi/.audioDetectPipe
+ExecStart=/home/pi/bin/cpiped -d "hw:0,0" -s /home/pi/bin/soundDetect.sh -e /home/pi/bin/soundAbsence.sh -t 800 -D /home/pi/.audioDetectPipe
 ExecStop=/usr/bin/killall -9 cpiped
 WorkingDirectory=/home/pi
 
 [Install]
 WantedBy=multi-user.target
 ```
+To change the silence threshold for audio detection, you can change `-t 800` to another number. `cpiped` has a sound range of 1 to 32767. The default is 100 which is often too low for analog audio situations like a turntable.
 
 Then run:
 1. `sudo systemctl enable owntone`
