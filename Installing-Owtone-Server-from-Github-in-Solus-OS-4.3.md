@@ -1,4 +1,4 @@
-Just in case anyone else tries to install owntone-server in a fresh [Solus OS](https://getsol.us/home/) installation, I wrote the steps here; I tried various ways to set up an owntone server on a macbooc air from 2010. I want it to be able to connect to a Bluetooth speaker, pausing playback when closing the lid and restarting when reopening it. I did not achieve this by antix and varous ubuntu flavours; suprisingly, Solus does the trick with very minor flaws. 
+Just in case anyone else tries to install owntone-server in a fresh [Solus OS](https://getsol.us/home/) installation, I wrote the steps here; I tried various ways to set up an owntone server on a macbooc air from 2010. I want it to be able to connect to a Bluetooth speaker, pausing playback when closing the lid and restarting when reopening it. I did not achieve this by antix and various ubuntu flavours; suprisingly, Solus does the trick with very minor flaws. 
 I hope I can reduce mileage for anyone who tries a similar project; 
 
 _First install required dependecies:_
@@ -65,12 +65,12 @@ _"server" = "localhost", but the latter, I do not know how to do it in sed.
      sed -i "/type =/s/alsa/pulseaudio/g" /etc/owntone.conf 
      sed -i "/type =/s/#//g" /etc/owntone.conf 
 
-_# I just do not know how to escape in sed
-_# sed -i "/server =/s/[""]/["localhost"]/g" /etc/owntone.conf 
+_# I just do not know how to escape in sed_
+_# sed -i "/server =/s/[""]/["localhost"]/g" /etc/owntone.conf_
 
      sed -i "/server =/s/#//g" /etc/owntone.conf 
 
-_now start the pluma editor und edit owntone.conf (music directory and "server"="localhost" in audio)_
+_now start the pluma editor and edit owntone.conf (music directory and "server"="localhost" in audio)_
 
      pluma /etc/owntone.conf &
 
