@@ -57,7 +57,7 @@ _than set up pulseaudio_
     mkdir /etc/pulse
     cp /usr/share/pulseaudio/default.pa /etc/pulse/default.pa
 
-_now we change config for pulseaudio - i am not able to do it completely by sed, so it has to be done manually.
+_now we change config for pulseaudio - i am not able to do it completely by sed, so it has to be done manually._
 _in the file /setc/owntone.conf activate pulseaudio_
 _change "type" = "alsa"" by type = "pulseaudio" and 
 _"server" = "localhost", but the latter, I do not know how to do it in sed.
