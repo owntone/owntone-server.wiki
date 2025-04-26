@@ -58,12 +58,12 @@ _It is very important that everything is working at this point_...nothing will w
 ## Test Configure the Raw Audio In
 1. Make a fifo file: `mkfifo -m 666 /home/pi/music/AUX`
 2. Run `arecord -L` and pick your soundcard. Mine is `hw:CARD=sndrpihifiberry,DEV=0`
-3. Pipe the soundcard to the fifo file: `arecord -D hw:CARD=sndrpihifiberry,DEV=0 -f cd -d 0 -t raw  > /home/pi/music/AUX`
+3. Pipe the soundcard to the fifo file: `arecord -D hw:CARD=sndrpihifiberry,DEV=0 -f cd -d 0 -t raw  > /home/pi/music/AUX` NOTE: If you see "Warning: rate is not accurate", "overrun!!!" messages, or the audio is off pitch or skips in step 6, please see [this note](#notes-for-input-format-mismatch) about input format.
 5. Login to the server: [http://owntone.local:3689](http://owntone.local:3689)
 6. You should see a "music file" called `AUX`. Play it, it should be the pass through from your audio device (receiver, record player, cd player, whatever).
 7. All good? Great, stop the `arecord` program.
 
-PS: If you're using a _HiFiBerry DAC+ADC_, there's an [important note](https://github.com/owntone/owntone-server/wiki/Making-an-Analog-In-to-Airplay-RPi-Transmitter#notes-for-hifiberry-dacadc-pro) on this page.
+PS: If you're using a _HiFiBerry DAC+ADC_, there's an [important note](#notes-for-hifiberry-dacadc-pro) on this page.
 
 ## CPIPED
 So the `arecord` is cool...`cpiped` wraps it nicely [with some extra pizzaz](https://github.com/b-fitzpatrick/cpiped) like signaling the AUX queue start and stop.
@@ -147,3 +147,51 @@ You can turn off the board LEDs if you want. I never got the board to work outsi
 1. Add: `dtoverlay=hifiberry-dacplusadcpro,slave,leds_off=true`
 1. Remove:  `dtparam=audio=on`
 1. Run: `sudo rpi-update` 
+
+## Notes for input format mismatch
+Some inexpensive input cards use a fixed format that is different from the "-f cd" format that owntone is expecting from named pipes. You can view your input card configurations with `arecord --dump-hw-params -D hw:1,0` substituting your hw ids. This is the example from a Plugable USB-AUDIO device:
+```
+pi@airplayer:~ $ arecord --dump-hw-params -D hw:1,0
+Warning: Some sources (like microphones) may produce inaudible results
+         with 8-bit sampling. Use '-f' argument to increase resolution
+         e.g. '-f S16_LE'.
+Recording WAVE 'stdin' : Unsigned 8 bit, Rate 8000 Hz, Mono
+HW Params of device "hw:1,0":
+--------------------
+ACCESS:  MMAP_INTERLEAVED RW_INTERLEAVED
+FORMAT:  S16_LE
+SUBFORMAT:  STD
+SAMPLE_BITS: 16
+FRAME_BITS: 32
+CHANNELS: 2
+RATE: 48000
+PERIOD_TIME: [1000 1000000]
+PERIOD_SIZE: [48 48000]
+PERIOD_BYTES: [192 192000]
+PERIODS: [2 1024]
+BUFFER_TIME: [2000 2000000]
+BUFFER_SIZE: [96 96000]
+BUFFER_BYTES: [384 384000]
+TICK_TIME: ALL
+--------------------
+arecord: set_params:1352: Sample format non available
+Available formats:
+- S16_LE
+```
+In this case, the audio is being recorded at 48kHz, while owntone expects 44.1kHz in named pipes. If passed directly, the audio would be lower pitched and frequently skip due to overruns.
+
+Here is the corresponding arecord command given the input above. Note that `-f dat` in arecord is a shortcut for S16 LE 48kHz. You might have to break out each parameter, although I don't think it makes any difference other than suppressing the mismatch error. For the sox portion, you need to be explicit.
+
+```
+arecord -D hw:CARD=Device,DEV=0 -f dat -d 0 -t raw | sox -t raw -r 48000 -e signed -b 16 -c 2 - -t raw -r 44100 -e signed -b 16 -c 2 - > /home/pi/music/AUX
+```
+
+If that works, use the following when you get to the soundDetech.sh section of the cpiped solution:
+
+```
+#!/bin/bash
+sox -t raw -r 48000 -e signed -b 16 -c 2 /home/pi/.audioDetectPipe \
+    -t raw -r 44100 -e signed -b 16 -c 2 - > /home/pi/music/AUX &
+
+echo $! > /tmp/catPipe.pid
+```
