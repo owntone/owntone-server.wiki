@@ -149,7 +149,7 @@ You can turn off the board LEDs if you want. I never got the board to work outsi
 1. Run: `sudo rpi-update` 
 
 ## Notes for input format mismatch
-Some inexpensive input cards use a fixed format that is different from the "-f cd" format that owntone is expecting from named pipes. You can view your input card configurations with `arecord --dump-hw-params -D hw:1,0` substituting your hw ids. This is the example from a Plugable USB-AUDIO device:
+Some inexpensive input cards use a fixed format that is different from the "-f cd" format that owntone is expecting from named pipes. In that case, you will need to use `sox` (or something similar) to resample the stream. You can view your input card configurations with `arecord --dump-hw-params -D hw:1,0` substituting your hw ids. This is the example from a Plugable USB-AUDIO device:
 ```
 pi@airplayer:~ $ arecord --dump-hw-params -D hw:1,0
 Warning: Some sources (like microphones) may produce inaudible results
